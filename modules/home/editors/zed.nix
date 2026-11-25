@@ -126,6 +126,8 @@ in
     go
     gopls
     delve
+    # Java for Zed's language server and Gradle wrappers.
+    temurin-bin-25
     # TypeScript / JavaScript
     nodejs
     prettier

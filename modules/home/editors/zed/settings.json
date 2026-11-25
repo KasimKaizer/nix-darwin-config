@@ -333,6 +333,7 @@
     "dockerfile": true,
     "git-firefly": true,
     "html": true,
+    "java": true,
     "jsonnet": true,
     "nix": true,
     "php": true,
