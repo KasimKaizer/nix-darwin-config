@@ -2,9 +2,12 @@
 {
   programs.git = {
     enable = true;
-    settings.user = {
-      name = "Kasim Kaizer";
-      email = "155087257+KasimKaizer@users.noreply.github.com";
+    settings = {
+      init.defaultBranch = "main";
+      user = {
+        name = "Kasim Kaizer";
+        email = "155087257+KasimKaizer@users.noreply.github.com";
+      };
     };
     signing.format = "openpgp";
   };
