@@ -1,0 +1,7 @@
+interface:
+  display_name: "nix-darwin"
+  short_description: "Edit this Mac's nix-darwin configuration"
+  default_prompt: "Use $nix-darwin-home-manager to change this machine's nix-darwin configuration."
+
+policy:
+  allow_implicit_invocation: false

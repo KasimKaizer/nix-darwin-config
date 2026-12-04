@@ -1,0 +1,7 @@
+interface:
+  display_name: "Exercism Python Mentor"
+  short_description: "Mentor Python Exercism and CodeCrafters work"
+  default_prompt: "Use $exercism-codecrafters-python-mentor to review this Python solution without writing a replacement."
+
+policy:
+  allow_implicit_invocation: false
