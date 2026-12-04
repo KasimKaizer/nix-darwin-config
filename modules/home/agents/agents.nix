@@ -16,69 +16,17 @@ let
     };
   };
 
-  stdio = command: args: {
-    transport = "stdio";
-    inherit command args;
-  };
-
-  serenaMcpServer = pkgs.writeShellScript "serena-mcp-server" ''
-    exec ${pkgs.uv}/bin/uvx \
-      --from "git+https://github.com/oraios/serena@7fcbca7e62555ec2287ddb2f083caee805848ea6" \
-      serena start-mcp-server \
-      --project-from-cwd \
-      --enable-web-dashboard false \
-      --open-web-dashboard false
-  '';
-
-  # An isolated, headless browser avoids persisting sessions or opening windows.
-  playwrightMcpServer = pkgs.writeShellScript "playwright-mcp-server" ''
-    exec ${pkgs.playwright-mcp}/bin/playwright-mcp \
-      --isolated \
-      --headless
-  '';
-
-  codegraphMcpServer = pkgs.writeShellScript "codegraph-mcp-server" ''
-    export CODEGRAPH_TELEMETRY="0"
-    export DO_NOT_TRACK="1"
-    export CODEGRAPH_NO_DOWNLOAD="1"
-    exec ${pkgs.codegraph}/bin/codegraph serve --mcp
-  '';
-
-  # Canonical definition for MCP servers shared by the agent clients.
-  # Client-specific functions below only adapt their transport schema.
+  # Shared by the remaining agent clients. Each client adapts this shape.
   mcpServers = {
-    exa = remote "https://mcp.exa.ai/mcp" config.sops.placeholder.zed_exa_api_key;
     context7 = remote "https://mcp.context7.com/mcp" config.sops.placeholder.zed_context7_api_key;
     grep_app = remote "https://mcp.grep.app" null;
-    # Rex docs/community; Discord OAuth requires Rex Beta server membership.
-    superlogical = (remote "https://www.superlogical.com/rex/community-mcp" null) // {
-      oauth = { };
-    };
-    "sequential-thinking" =
-      stdio "${pkgs.mcp-server-sequential-thinking}/bin/mcp-server-sequential-thinking"
-        [ ];
-    # mcp-nixos includes nix-darwin and Home Manager option sources.
-    nix = stdio "${pkgs.mcp-nixos}/bin/mcp-nixos" [ ];
-    serena = stdio (toString serenaMcpServer) [ ];
-    playwright = stdio (toString playwrightMcpServer) [ ];
-    codegraph = stdio (toString codegraphMcpServer) [ ];
   };
 
-  toCopilot =
-    _: server:
-    if server.transport == "http" then
-      {
-        type = "http";
-        inherit (server) url headers;
-        tools = [ "*" ];
-      }
-    else
-      {
-        type = "local";
-        inherit (server) command args;
-        env = { };
-        tools = [ "*" ];
-      };
+  toCopilot = _: server: {
+    type = "http";
+    inherit (server) url headers;
+    tools = [ "*" ];
+  };
 
   codexConfig = import ./codex.nix {
     inherit
@@ -100,12 +48,19 @@ in
       "${homeDirectory}/.copilot"
   '';
 
-  home.file = {
-    ".copilot/mcp-config.json" = {
-      force = true;
-      text = builtins.toJSON {
+  sops.secrets = {
+    zed_context7_api_key = { };
+  };
+
+  # home.file would store the sops placeholder literally. Templates substitute it
+  # at activation, so the Context7 bearer token is the vault secret.
+  sops.templates."copilot-mcp-config.json" = {
+    path = "${homeDirectory}/.copilot/mcp-config.json";
+    mode = "0600";
+    content =
+      builtins.toJSON {
         mcpServers = lib.mapAttrs toCopilot mcpServers;
-      };
-    };
+      }
+      + "\n";
   };
 }

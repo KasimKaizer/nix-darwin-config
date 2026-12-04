@@ -20,48 +20,17 @@
 let
   zedDir = "${config.home.homeDirectory}/.config/zed";
 
-  serenaMcpServer = pkgs.writeShellScript "zed-serena-mcp-server" ''
-    exec ${pkgs.uv}/bin/uvx \
-      --from "git+https://github.com/oraios/serena@7fcbca7e62555ec2287ddb2f083caee805848ea6" \
-      serena start-mcp-server \
-      --project-from-cwd \
-      --enable-web-dashboard false \
-      --open-web-dashboard false
-  '';
-
-  # An isolated, headless browser avoids persisting sessions or opening windows.
-  playwrightMcpServer = pkgs.writeShellScript "zed-playwright-mcp-server" ''
-    exec ${pkgs.playwright-mcp}/bin/playwright-mcp \
-      --isolated \
-      --headless
-  '';
-
-  codegraphMcpServer = pkgs.writeShellScript "zed-codegraph-mcp-server" ''
-    export CODEGRAPH_TELEMETRY="0"
-    export DO_NOT_TRACK="1"
-    export CODEGRAPH_NO_DOWNLOAD="1"
-    exec ${pkgs.codegraph}/bin/codegraph serve --mcp
-  '';
-
   # Non-secret files. Tokens are expanded now (build time); no secrets involved.
   subst =
     lib.replaceStrings
       [
         "@ZED_DIR@"
         "@CODEX@"
-        "@NIX_MCP_SERVER@"
-        "@SERENA_MCP_SERVER@"
-        "@PLAYWRIGHT_MCP_SERVER@"
-        "@CODEGRAPH_MCP_SERVER@"
         "@PYTHON@"
       ]
       [
         zedDir
         (lib.getExe pkgs.codex)
-        "${pkgs.mcp-nixos}/bin/mcp-nixos"
-        (toString serenaMcpServer)
-        (toString playwrightMcpServer)
-        (toString codegraphMcpServer)
         "${pkgs.python3}/bin/python3"
       ];
 
@@ -76,13 +45,7 @@ let
   keymapFile = ./zed/keymap.json;
 in
 {
-  # Declared here because this editor template consumes these placeholders.
   # ssh_box_user is declared in tools/ssh.nix.
-  sops.secrets = {
-    zed_exa_api_key = { };
-    zed_context7_api_key = { };
-  };
-
   # Render settings.json with secrets substituted in-process by sops-nix
   sops.templates."zed-settings.json" = {
     path = "${zedDir}/settings.json";
@@ -90,14 +53,12 @@ in
     content =
       lib.replaceStrings
         [
-          "@ZED_EXA_API_KEY@"
-          "@ZED_CONTEXT7_API_KEY@"
           "@ZED_SSH_BOX_USER@"
+          "@ZED_CONTEXT7_API_KEY@"
         ]
         [
-          config.sops.placeholder.zed_exa_api_key
-          config.sops.placeholder.zed_context7_api_key
           config.sops.placeholder.ssh_box_user
+          config.sops.placeholder.zed_context7_api_key
         ]
         (subst settingsContent);
   };

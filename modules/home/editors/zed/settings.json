@@ -14,13 +14,6 @@
   // Context servers (MCP)
   // ============================================================================
   "context_servers": {
-    "mcp-server-exa-search": {
-      "enabled": true,
-      "remote": false,
-      "settings": {
-        "exa_api_key": "@ZED_EXA_API_KEY@",
-      },
-    },
     "mcp-server-context7": {
       "enabled": true,
       "remote": false,
@@ -31,34 +24,6 @@
     "mcp-server-grep-app": {
       "enabled": true,
       "url": "https://mcp.grep.app",
-    },
-    "mcp-server-sequential-thinking": {
-      "enabled": true,
-      "remote": false,
-      "settings": {},
-    },
-    "nix": {
-      "command": "@NIX_MCP_SERVER@",
-      "args": [],
-      "env": {},
-    },
-    "serena": {
-      "command": "@SERENA_MCP_SERVER@",
-      "args": [],
-      "env": {},
-    },
-    "playwright": {
-      "command": "@PLAYWRIGHT_MCP_SERVER@",
-      "args": [],
-      "env": {},
-    },
-    "codegraph": {
-      "command": "@CODEGRAPH_MCP_SERVER@",
-      "args": [],
-      "env": {},
-    },
-    "superlogical": {
-      "url": "https://www.superlogical.com/rex/community-mcp",
     },
   },
 
@@ -299,8 +264,6 @@
   "auto_install_extensions": {
     // MCP / context servers
     "mcp-server-context7": true,
-    "mcp-server-exa-search": true,
-    "mcp-server-sequential-thinking": true,
     // Languages / grammars
     "bicep": true,
     "terraform": true,
