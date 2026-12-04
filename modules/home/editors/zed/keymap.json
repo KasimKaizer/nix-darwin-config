@@ -13,10 +13,6 @@
     "bindings": {
       "cmd-shift-;": ["task::Spawn", { "task_name": "toggle disable_ai" }],
       // External agent threads (ACP registry)
-      "cmd-alt-shift-c": [
-        "agent::NewExternalAgentThread",
-        { "agent": "cursor" },
-      ],
       "cmd-alt-shift-p": [
         "agent::NewExternalAgentThread",
         { "agent": "github-copilot-cli" },

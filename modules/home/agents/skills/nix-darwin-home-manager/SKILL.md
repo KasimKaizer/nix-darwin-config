@@ -182,10 +182,3 @@ These exist because the next `nixswitch` will undo the "easy" workaround.
 Bootstrap for a **new Mac** is in the repo `README.md` (age key before first switch). Do not re-encode those steps as Nix.
 
 Outside nix (do not try to declare these): DoGitWork, OnVUE, Rosalyn; `gh`/`az` login; Bitwarden/browser profiles; Gemini/Copilot OAuth; App Store/iCloud login; Ollama config; JetBrains Settings Sync; LuLu rules; skhd Accessibility permission.
-
-## Feynman
-
-- **`feynman-update`** (pin version+hash, review/commit diff, nixswitch):
-  - Declared: `modules/home/agents/feynman.nix` (`home.packages`)
-  - When to use: query GitHub for latest release, pin version and SRI hash in `modules/home/agents/feynman.nix`
-  - Verify / follow-up: review `git diff`, commit the diff, and run `nixswitch`

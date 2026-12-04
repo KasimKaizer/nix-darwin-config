@@ -66,19 +66,8 @@ let
             --trim --unwrap > "$capture"
           hx "$capture"
           ;;
-        resume-opencode)
-          # Choose an exact conversation; --continue could pick another agent's.
-          sessions=$(opencode session list --format json)
-          selected=$(jq --raw-output '.[] | [.id, (.title // .id), .directory] | @tsv' <<< "$sessions" |
-            fzf --delimiter=$'\t' --with-nth=2.. --prompt='resume OpenCode> ' --reverse) || {
-              status=$?
-              case "$status" in 1|130) exit 0 ;; *) exit "$status" ;; esac
-            }
-          [[ -n "$selected" ]] || exit 0
-          exec opencode --session "''${selected%%$'\t'*}"
-          ;;
         *)
-          echo 'Usage: rex-workflow projects|worktrees|scrollback SESSION BLOCK|resume-opencode' >&2
+          echo 'Usage: rex-workflow projects|worktrees|scrollback SESSION BLOCK' >&2
           exit 2
           ;;
       esac
@@ -222,9 +211,7 @@ in
     local layouts = {
       { "coding_layout", "Open Coding Layout", nil },
       { "codex_layout", "Open Codex and Shell", { "codex", "--profile", "lean" } },
-      { "opencode_layout", "Open OpenCode and Shell", { "opencode" } },
       { "resume_codex", "Resume Codex Conversation…", { "codex", "--profile", "lean", "resume" } },
-      { "resume_opencode", "Resume OpenCode Conversation…", { workflow, "resume-opencode" } },
     }
     for _, entry in ipairs(layouts) do
       local command = entry[3]

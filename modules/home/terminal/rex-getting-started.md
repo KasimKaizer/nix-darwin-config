@@ -12,10 +12,10 @@ Start with [your first session](#your-first-session). Use the rest as a referenc
 | ----------------------- | ----------------------------------------------------------------- |
 | Project picker          | Choose a directory and open or return to its Rex session          |
 | Worktree picker         | Choose an existing Git worktree and open or return to its session |
-| Coding layouts          | Two terminals side by side, optionally starting Codex or OpenCode |
+| Coding layouts          | Two terminals side by side, optionally starting Codex             |
 | Floating shell          | An extra terminal over the current workspace                      |
 | Scrollback viewer       | A snapshot of a terminal's output, opened in Helix                |
-| Conversation resume     | Pick a saved Codex or OpenCode conversation                       |
+| Conversation resume     | Pick a saved Codex conversation                                   |
 | Agent workspace control | Guidance for agents to use Rex; a SessionStart hook for Codex     |
 | Native navigation       | Rex's default keys, with four additional workflow shortcuts       |
 
@@ -95,7 +95,6 @@ Press **Command+Shift+P** for the command palette and search for:
 
 - **Open Coding Layout** — two shells, with 70% of the width on the left.
 - **Open Codex and Shell** — Codex on the left, shell on the right.
-- **Open OpenCode and Shell** — OpenCode on the left, shell on the right.
 
 Each action creates a **new tab** in the current session. Both panes start in
 the directory of the terminal you focused. Existing tabs are kept. In the second
@@ -183,12 +182,12 @@ Choose **Open Coding Layout**, run `hx` in one pane, and keep a shell or agent
 beside it. Rex's pane shortcuts move between terminals; Helix's navigation works
 inside the editor. Use pane zoom when you want the editor to fill the tab.
 
-### Cursor and Antigravity
+### Antigravity
 
-Launch their TUIs in ordinary Rex shells with your normal commands. Dedicated
-launch/resume actions are configured for Codex and OpenCode only. Cursor and
-Antigravity can still use the Rex CLI when their tools and permissions allow it.
-Their authentication, history, and resume commands remain agent-specific.
+Launch its TUI in an ordinary Rex shell with your normal command. The dedicated
+launch and resume actions are configured for Codex. Antigravity can still use
+the Rex CLI when its tools and permissions allow it. Its authentication, history,
+and resume commands remain agent-specific.
 
 ## Run several agents using worktrees
 
@@ -292,28 +291,24 @@ the alternate screen yields its current screen rather than earlier shell output.
 
 ## Resume conversations and understand recovery
 
-### Manually resume Codex or OpenCode
+### Manually resume Codex
 
 1. Open the project's or worktree's Rex session.
 2. Focus a shell in the appropriate directory.
-3. Open the palette and choose **Resume Codex Conversation…** or
-   **Resume OpenCode Conversation…**.
+3. Open the palette and choose **Resume Codex Conversation…**.
 4. Select the saved conversation.
 
 The action opens a new tab with the agent on the left and a shell on the right.
 The helper supplies no new prompt. Check the restored conversation, then give
 your next instruction.
 
-Codex uses its native `codex resume` picker. OpenCode lists saved sessions by
-title and directory, then launches `opencode --session` with the selected ID.
-Pick deliberately when several agents worked in the same repository.
+Codex uses its native `codex resume` picker. Pick deliberately when several
+agents worked in the same repository.
 
-| Agent           | Configured resume support                                     |
-| --------------- | ------------------------------------------------------------- |
-| Codex           | Native saved-conversation picker                              |
-| OpenCode        | Saved-session picker showing title and directory              |
-| Cursor TUI      | No dedicated helper; use Cursor's supported resume flow       |
-| Antigravity TUI | No dedicated helper; use Antigravity's supported resume flow  |
+| Agent           | Configured resume support                                    |
+| --------------- | ------------------------------------------------------------ |
+| Codex           | Native saved-conversation picker                             |
+| Antigravity TUI | No dedicated helper; use Antigravity's supported resume flow |
 | Zed ACP         | Managed in Zed; these actions do not restore its ACP sessions |
 
 ### What survives an interruption
@@ -371,7 +366,6 @@ Configured actions can also be called by name:
 rex do coding_layout
 rex do floating_shell
 rex do resume_codex
-rex do resume_opencode
 ```
 
 Actions using the current directory need a terminal context. Use `rex --help`,
@@ -385,7 +379,6 @@ version's command details.
 | Lua actions, extra keys, layouts, project roots         | [rex.nix](rex.nix)                                                   |
 | Worktrunk and its shell integration                     | [tools/git.nix](../tools/git.nix)                                    |
 | Codex hook and notification emission                    | [agents/codex.nix](../agents/codex.nix)                              |
-| Agent guidance for Rex                                  | [shared skill routing](../agents/skills/using-agent-skills/SKILL.md) |
 | Font, glass, themes, cursor, sidebar, app notifications | Rex Settings                                                         |
 | App version                                             | Manual installation and Rex's update mechanism                       |
 
@@ -412,7 +405,7 @@ directory changes its identity; associations are not migrated automatically.
 | Worktree picker reports no Git repository             | Focus a shell inside the intended repository                                                                                         |
 | Picker cannot display the selected session            | Enable Remote Control and keep the originating app attached to the session                                                           |
 | No focused terminal or directory cannot be determined | Focus a ready shell in the intended directory; wait for startup to finish, then retry                                                |
-| Agent launcher cannot find its command                | Check `command -v codex` or `command -v opencode` in a fresh Rex shell                                                               |
+| Agent launcher cannot find its command                | Check `command -v codex` in a fresh Rex shell                                                                                        |
 | Agent does not know Rex                               | Ask it to run `rex skill show`; check Codex's `/hooks` approval                                                                      |
 | Completion notifications are missing                  | Check the agent's support, Rex settings, and macOS permission; Codex alerts are configured for unfocused work                        |
 | Saved conversation is missing                         | Check the agent's saved history and the project/worktree; Rex workspace state is not the conversation archive                        |

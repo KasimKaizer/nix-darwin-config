@@ -66,7 +66,7 @@ Write readable, intuitive, followable, idiomatic code — not the shortest or sm
 - Don't bump `home.stateVersion` / `system.stateVersion`.
 - Never run `nixswitch`, `nixup`, `nixgc`, `git add/commit/push`, or destructive git without approval.
 
-Treat flake-managed client configuration as generated outputs, not source. Zed and VS Code settings come from `modules/home/editors/`; agent configs and skills come from `modules/home/agents/`. Do not edit deployed copies such as `~/.config/zed`, VS Code User settings, `~/.agents`, `~/.cursor`, `~/.codex`, `~/.config/opencode`, `~/.gemini/config/mcp_config.json`, `~/.gemini/antigravity-cli`, or `~/.copilot` directly.
+Treat flake-managed client configuration as generated outputs, not source. Zed and VS Code settings come from `modules/home/editors/`; agent configs and skills come from `modules/home/agents/`. Do not edit deployed copies such as `~/.config/zed`, VS Code User settings, `~/.agents`, `~/.codex`, `~/.gemini/config/mcp_config.json`, `~/.gemini/antigravity-cli`, or `~/.copilot` directly.
 
 ## Verify
 

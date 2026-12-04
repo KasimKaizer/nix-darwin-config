@@ -75,7 +75,6 @@ Useful aliased commands:
 | `nixup`          | `nix flake update` + switch + prune to 2 gens |
 | `nix-rollback`   | undo last switch                              |
 | `nixgc`          | collect garbage                               |
-| `feynman-update` | refresh pinned Feynman version+hash           |
 
 Useful non-aliased commands:
 

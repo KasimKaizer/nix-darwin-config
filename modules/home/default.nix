@@ -36,10 +36,8 @@
     ];
     packages = with pkgs; [
       # ACP agent CLIs used by Zed
-      cursor-cli
       codex
       antigravity-cli
-      opencode
       # General CLI utilities
       ast-grep
       bitwarden-cli

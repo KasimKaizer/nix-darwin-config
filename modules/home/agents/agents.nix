@@ -88,51 +88,17 @@ let
       flakeDir
       ;
   };
-  cursorConfig = import ./cursor.nix {
-    inherit
-      config
-      lib
-      pkgs
-      homeDirectory
-      mcpServers
-      ;
-  };
-  opencode = import ./opencode.nix {
-    inherit
-      config
-      homeDirectory
-      lib
-      mcpServers
-      ;
-  };
-  feynmanConfig = import ./feynman.nix {
-    inherit
-      config
-      flakeDir
-      lib
-      pkgs
-      ;
-  };
 in
 {
-  imports = [
-    codexConfig
-    cursorConfig
-    feynmanConfig
-  ];
+  imports = [ codexConfig ];
 
   # sops-nix renders templates after this activation entry. Ensure target
   # directories exist even for clients that have not been launched yet.
   home.activation.mcpConfigDirectories = lib.hm.dag.entryBefore [ "sops-nix" ] ''
     $DRY_RUN_CMD ${pkgs.coreutils}/bin/mkdir -p \
-      "${homeDirectory}/.config/opencode" \
-      "${homeDirectory}/.cursor/agents" \
-      "${homeDirectory}/.cursor/rules" \
       "${homeDirectory}/.codex" \
       "${homeDirectory}/.copilot"
   '';
-
-  sops.templates = opencode.templates;
 
   home.file = {
     ".copilot/mcp-config.json" = {
@@ -141,6 +107,5 @@ in
         mcpServers = lib.mapAttrs toCopilot mcpServers;
       };
     };
-  }
-  // opencode.files;
+  };
 }
