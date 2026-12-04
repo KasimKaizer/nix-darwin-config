@@ -43,7 +43,7 @@
     mode = "0600";
     file = (pkgs.formats.toml { }).generate "codex-config.toml" {
       model = "gpt-6.2-sol";
-      model_reasoning_effort = "medium";
+      model_reasoning_effort = "high";
       plan_mode_reasoning_effort = "high";
       sandbox_mode = "workspace-write";
       approval_policy = "on-request";
