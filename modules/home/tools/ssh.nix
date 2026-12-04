@@ -25,6 +25,11 @@
         Port 22
         IdentityFile ${config.home.homeDirectory}/.ssh/id_ed25519
         ServerAliveInterval 60
+        ControlMaster auto
+        ControlPath ~/.ssh/cm-%C
+        ControlPersist 10m
+        GSSAPIAuthentication no
+        Compression no
     '';
   };
 }
