@@ -6,7 +6,7 @@ let
   mattpocock = [
     # one-time setup
     # "mattpocock/engineering/ask-matt"
-    # "mattpocock/engineering/setup-matt-pocock-skills"
+    "mattpocock/engineering/setup-matt-pocock-skills"
 
     # Interview
     "mattpocock/productivity/grilling"
