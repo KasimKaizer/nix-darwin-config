@@ -102,7 +102,7 @@ Then the rest of the map:
 | Secret **env vars** | vault + `sops.secrets` + `secret-env` in `tools/secrets.nix` |
 | Secret **file** (ssh key) | `sops.secrets.<name>.path` in the owning module |
 | Config that **contains** secrets | `sops.templates` + `config.sops.placeholder.*` |
-| Create or modify a custom Agent Skill | `modules/home/agents/skills/<name>/SKILL.md` — auto-installed into `~/.agents/skills/<name>` on switch |
+| Create or modify a custom Agent Skill | `modules/home/agents/skills/<name>/SKILL.md` — installed into `~/.codex/skills` and `~/.copilot/skills` on switch |
 | Install / enable a third-party Agent Skill | `modules/home/agents/skills.nix` (`sources` + `skills.enable`) |
 | Rex | `modules/home/terminal/rex.nix` |
 | Starship | `modules/home/shell/starship.nix` |
@@ -120,12 +120,13 @@ append to the existing `home.packages` list in the owning module (generic tools:
 
 **Add a secret env var**: `sops secrets.yaml` in the private vault (`inputs.nix-secrets`, cheat sheet in its `.sops.yaml`) → `sops.secrets.<name> = { };` in `tools/secrets.nix` → `export NAME="${config.sops.placeholder.<name>}"` on `sops.templates."secret-env"` → `git push` in the vault repo, then `nix flake update nix-secrets && nixswitch && exec zsh` here. Other secret shapes: [references/secrets.md](references/secrets.md).
 
-**Create or modify a custom Agent Skill**: Treat `modules/home/agents/skills/<name>/SKILL.md` as the only editable source of truth. Use the flat `modules/home/agents/skills/<name>/` layout; do not create category subdirectories. For new or substantive skill content in OpenCode, use `skill-creator` after locating this source file; other clients follow these source-path instructions directly. Local skills are shared on `nixswitch` (`enableAll = [ "local" ]`) unless restricted in `skills.nix`; `work-plan`, `visual-qa`, and `skill-creator` are OpenCode-only and excluded from shared discovery. Never create, edit, or duplicate a managed skill in an agent directory.
+**Create or modify a custom Agent Skill**: Treat `modules/home/agents/skills/<name>/SKILL.md` as the only editable source of truth. Use the flat `modules/home/agents/skills/<name>/` layout; do not create category subdirectories. `agents/openai.yaml` inside that skill is Codex metadata and must be tracked by git, because a flake omits untracked files. Follow these source-path instructions directly. Local skills in that folder are installed on `nixswitch` (`enableAll = [ "local" ]`). An uncommented id in the Matt Pocock, pstack, or Uizze list in `skills.nix` is installed; comment the line to skip it. Uizze skills are external, fetched from `github:uizze/uizze` through a flake input, and never copied into this repo. Never create, edit, or duplicate a managed skill in an agent directory.
 
 **Enable a third-party Agent Skill**: pin the canonical repo in `flake.nix`
 (`flake = false`) if it is not already an input, add or reuse a `sources` entry
-in `modules/home/agents/skills.nix`, put the directory name in that source's
-`discover` list, then move it into `skills.enable`. Follow direct skill references
+in `modules/home/agents/skills.nix` (`path`, `subdir`, `idPrefix`, and
+`filter.maxDepth`), then add its prefixed id to `skills.enable`. An uncommented
+id in that list is installed. Follow direct skill references
 and include required companions without importing the whole catalog. Treat
 skills.sh as an index, not the source of truth: verify the skill path and
 references in the pinned upstream repo, since registry pages can outlive retired
@@ -165,7 +166,7 @@ These exist because the next `nixswitch` will undo the "easy" workaround.
 - **Do not add taps** without pinning them in `nix-homebrew.nix` `taps` **and** a `flake.nix` input (`flake = false`). Prefer not adding taps.
 - **Do not** put secrets in `home.sessionVariables`, `programs.ssh`, or editor JSON in git. Store ciphertext; substitute with placeholders.
 - **Do not** use `programs.vscode` / `home.file` for Zed or VS Code settings — activation **copies** baselines over `~/.config/zed` and VS Code User settings. Permanent edits go in `modules/home/editors/`.
-- **Do not** nest skills. Zed only sees `skills/<name>/SKILL.md`. Custom skills live under `modules/home/agents/skills/`; third-party skills are allowlisted in `modules/home/agents/skills.nix`. Do not write into any generated agent skill directory.
+- **Do not** nest skill directories. Local discovery is one level deep: `modules/home/agents/skills/<name>/SKILL.md`. Codex metadata for that skill is `<name>/agents/openai.yaml`. Third-party skills are listed in `modules/home/agents/skills.nix`. Do not write into `~/.codex/skills` or `~/.copilot/skills`.
 - Removing a VS Code / Zed extension ID does **not** uninstall it; only stops ensuring it. Uninstall in the editor.
 - If activation fails on `*.hm-bak`, delete the leftover backup and retry. `backupFileExtension = "hm-bak"`.
 - `sops.age.generateKey = false`. Missing `~/.config/sops/age/keys.txt` must fail, not mint a new key.

@@ -9,7 +9,7 @@ For secrets, see [references/secrets.md](references/secrets.md). For editors, se
 ```
 flake.nix                         hosts attrset, mkDarwin, formatter (nixfmt-tree)
 flake.lock                        pinned inputs (private vault `inputs.nix-secrets` via git+ssh)
-modules/home/agents/skills/<name>/SKILL.md  custom skills → ~/.agents/skills/<name> (auto)
+modules/home/agents/skills/<name>/SKILL.md  custom skills → ~/.codex/skills and ~/.copilot/skills
 modules/home/agents/skills.nix              pin/allowlist third-party skills
 hosts/<hostname>/default.nix      platform, hostname, timezone, primaryUser, imports darwin
 hosts/<hostname>/*.nix            host-only darwin (inferno: audio.nix + launchd)
@@ -27,7 +27,7 @@ One module ≈ one concern. `default.nix` files are import lists.
 
 - **casks** — GUI apps (`zed`, `visual-studio-code`, …) and a few
   CLIs shipped as casks (`copilot-cli`, `android-platform-tools`).
-  `cursor-cli` and `antigravity-cli` are nixpkgs (`home.packages`), not casks.
+  `codex` and `antigravity-cli` are nixpkgs (`home.packages`), not casks.
 - **masApps** — `{ PrettyName = 123456789; }`. Needs App Store login on the
   machine. `mas search 'Name'` prints ids (`mas` is already in `brews`).
 - **brews** — only `mas` today. If nixpkgs has the CLI, put it in
@@ -69,6 +69,7 @@ something else, update that path too.
 ## Activation pitfalls
 
 - Stale `*.hm-bak` next to a managed file → delete it.
+- Codex skills: an existing `~/.codex/skills` without `.agent-skills-managed.json` aborts the switch. See CAVEATS.md. `AGENT_SKILLS_FORCE` does not pass through `nixswitch`.
 - Screenshots dir: `home.activation.screenshotsDir` must keep
   `~/Pictures/Screenshots` because `system.defaults` screencapture.location
   ignores a missing folder.

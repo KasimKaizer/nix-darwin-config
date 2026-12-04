@@ -1,71 +1,70 @@
 {
-  lib,
   inputs,
   ...
 }:
-# Agent Skills land in each configured agent directory on nixswitch via
-# github:Kyure-A/agent-skills-nix.
-#
-# Custom (this flake): skills/<name>/SKILL.md — auto-installed (enableAll local).
-# Third-party: pin the repo in flake.nix (`flake = false`), add a `sources`
-# entry, then add the directory name to that source's `enable` list. Local
-# overlays replace the intentionally excluded upstream `using-agent-skills`
-# and `skill-creator` skills.
-#
-# To add a new upstream repo: flake input + `sources` + discover/enable names.
 let
-  addy = {
-    enable = [
-      "spec-driven-development"
-      "context-engineering"
-      "shipping-and-launch"
-      "interview-me"
-      "idea-refine"
-      "planning-and-task-breakdown"
-      "incremental-implementation"
-      "test-driven-development"
-      "source-driven-development"
-      "doubt-driven-development"
-      "api-and-interface-design"
-      "debugging-and-error-recovery"
-      "code-review-and-quality"
-      "security-and-hardening"
-      "git-workflow-and-versioning"
-      "ci-cd-and-automation"
-      "deprecation-and-migration"
-      "documentation-and-adrs"
-      "observability-and-instrumentation"
-      "frontend-ui-engineering"
-      "browser-testing-with-devtools"
-      "performance-optimization"
-      "code-simplification"
-    ];
-  };
+  mattpocock = [
+    # one-time setup
+    # "mattpocock/engineering/ask-matt"
+    # "mattpocock/engineering/setup-matt-pocock-skills"
 
-  anthropic = {
-    enable = [
-      "pdf"
-      "docx"
-      "pptx"
-      "xlsx"
-    ];
-  };
+    # Interview
+    "mattpocock/productivity/grilling"
+    "mattpocock/productivity/grill-me"
+    "mattpocock/engineering/grill-with-docs" # grilling and domain-modeling
+    "mattpocock/engineering/triage"
+    "mattpocock/engineering/wayfinder"
+    "mattpocock/engineering/improve-codebase-architecture" # grilling and codebase-design
 
-  mattpocock = {
-    engineering = [
-      "codebase-design"
-      "domain-modeling"
-      "improve-codebase-architecture"
-    ];
-  };
+    # Build
+    "mattpocock/engineering/tdd"
+    "mattpocock/engineering/code-review"
+    "mattpocock/engineering/implement" # tdd and code-review
+    "mattpocock/engineering/implement-spec" # tdd and code-review
 
-  opencodeOnlySkills = [
-    "work-plan"
-    "visual-qa"
-    "skill-creator"
+    # Vocabulary
+    "mattpocock/engineering/domain-modeling"
+    "mattpocock/engineering/codebase-design"
+
+    # engineering and productivity
+    "mattpocock/engineering/to-spec"
+    "mattpocock/engineering/to-tickets"
+    "mattpocock/engineering/prototype"
+    "mattpocock/engineering/diagnosing-bugs"
+    "mattpocock/engineering/research"
+    "mattpocock/engineering/pr"
+    "mattpocock/engineering/retro"
+    # "mattpocock/engineering/wizard"
+    "mattpocock/productivity/handoff"
+    "mattpocock/productivity/teach"
+    # "mattpocock/productivity/to-questionnaire"
+    "mattpocock/productivity/wait-what"
+    "mattpocock/productivity/writing-for-agents"
+
+    # skipped for now
+    # "mattpocock/in-progress/chief-of-staff"
+    # "mattpocock/in-progress/claude-handoff"
+    # "mattpocock/in-progress/loop-me"
+    # "mattpocock/in-progress/perfect-docs"
+    # "mattpocock/in-progress/setup-ts-deep-modules"
+    # "mattpocock/in-progress/software-factory"
+    # "mattpocock/in-progress/writing-shape"
+    # "mattpocock/in-progress/writing-beats"
+    # "mattpocock/in-progress/writing-fragments"
   ];
 
-  discoverRegex = names: "^(${lib.concatStringsSep "|" names})$";
+  pstack = [
+    "pstack/unslop"
+    "pstack/technical-writing"
+  ];
+
+  uizze = [
+    # "uizze/anti-ui-slop"
+    # "uizze/image-to-ui"
+    # "uizze/ui-design"
+    # "uizze/ui-radar"
+    # "uizze/uizze-ui"
+  ];
 
   skillTarget = dest: {
     enable = true;
@@ -81,92 +80,45 @@ in
 
     sources = {
       local = {
-        # ui-taste is vendored from its domain-only upstream with published hashes.
         path = ./skills;
         filter.maxDepth = 1;
-        # Keep OpenCode-only skills out of the shared auto-discovery catalog.
-        filter.nameRegex = discoverRegex (
-          lib.lists.subtractLists opencodeOnlySkills (lib.attrNames (builtins.readDir ./skills))
-        );
       };
 
-      addy = {
-        # github:addyosmani/agent-skills
-        path = inputs.agent-skills;
-        subdir = "skills";
-        filter.maxDepth = 1;
-        filter.nameRegex = discoverRegex addy.enable;
-      };
-
-      anthropic = {
-        # github:anthropics/skills
-        path = inputs.anthropic-skills;
-        subdir = "skills";
-        filter.maxDepth = 1;
-        filter.nameRegex = discoverRegex anthropic.enable;
-      };
-
-      mattpocock-engineering = {
+      mattpocock = {
         # github:mattpocock/skills
         path = inputs.mattpocock-skills;
-        subdir = "skills/engineering";
-        filter.maxDepth = 1;
-        filter.nameRegex = discoverRegex mattpocock.engineering;
-      };
-
-      superpowers = {
-        # github:obra/superpowers
-        path = inputs.superpowers;
         subdir = "skills";
-        filter.maxDepth = 1;
-        filter.nameRegex = "^verification-before-completion$";
+        idPrefix = "mattpocock";
+        filter.maxDepth = 2;
       };
 
-      ast-grep = {
-        # github:code-yeongyu/ast-grep-skill
-        path = inputs.ast-grep-skill;
+      pstack = {
+        # github:backnotprop/pstack
+        path = inputs.pstack;
+        subdir = "skills";
+        idPrefix = "pstack";
         filter.maxDepth = 1;
       };
 
-      omo = {
-        # github:code-yeongyu/oh-my-openagent
-        path = inputs.oh-my-openagent;
-        subdir = "packages/shared-skills/skills";
+      uizze = {
+        # github:uizze/uizze
+        path = inputs.uizze;
+        subdir = "skills";
+        idPrefix = "uizze";
         filter.maxDepth = 1;
-        filter.nameRegex = "^programming$";
       };
+
     };
 
     skills = {
-      explicit =
-        # Shared references live outside individual skill bundles. Resolve them
-        # against the pinned source; ../../ traversal across symlinks is unsafe.
-        lib.genAttrs addy.enable (_: {
-          from = "addy";
-          transform =
-            { original, ... }:
-            lib.replaceStrings [ "../../references/" ] [ "${inputs.agent-skills}/references/" ] original;
-        })
-        // lib.genAttrs opencodeOnlySkills (_: {
-          from = "local";
-          agents = lib.lists.singleton "opencode";
-        });
-
       enableAll = [ "local" ];
-      enable =
-        anthropic.enable
-        ++ mattpocock.engineering
-        ++ [
-          "verification-before-completion"
-          "ast-grep"
-          "programming"
-        ];
+      enable = mattpocock ++ pstack ++ uizze;
     };
 
-    # `link` is home.file (HM-native); destinations must be static relative to $HOME.
+    # symlink-tree keeps /.system. An existing ~/.codex/skills without
+    # .agent-skills-managed.json aborts activation; see CAVEATS.md.
     targets = {
-      cursor = skillTarget ".cursor/skills";
-      opencode = skillTarget ".config/opencode/skills";
+      codex.enable = true;
       copilot = skillTarget ".copilot/skills";
     };
   };

@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "agent-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795504275,
-        "narHash": "sha256-ojE2FGwmmWn3Q3eJ3AdNBUpa7E/He3Chkp7EpbYAnYc=",
-        "owner": "addyosmani",
-        "repo": "agent-skills",
-        "rev": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-        "type": "github"
-      },
-      "original": {
-        "owner": "addyosmani",
-        "repo": "agent-skills",
-        "type": "github"
-      }
-    },
     "agent-skills-nix": {
       "inputs": {
         "nixpkgs": [
@@ -33,38 +17,6 @@
       "original": {
         "owner": "Kyure-A",
         "repo": "agent-skills-nix",
-        "type": "github"
-      }
-    },
-    "anthropic-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794838967,
-        "narHash": "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=",
-        "owner": "anthropics",
-        "repo": "skills",
-        "rev": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anthropics",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
-    "ast-grep-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1781234824,
-        "narHash": "sha256-WpVghcCYMdkEUkRBFbmgh3HTr4rQs0YrpLLi9wuaDAk=",
-        "owner": "code-yeongyu",
-        "repo": "ast-grep-skill",
-        "rev": "3148c69c370a51afb661b9f37879c0bd7cf0cc3b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "code-yeongyu",
-        "repo": "ast-grep-skill",
         "type": "github"
       }
     },
@@ -240,28 +192,25 @@
         "type": "github"
       }
     },
-    "oh-my-openagent": {
+    "pstack": {
       "flake": false,
       "locked": {
-        "lastModified": 1795557662,
-        "narHash": "sha256-3WQX7hzbaoXAiZ1ggOLqJqZHa1gb2KTNBjQNC+6G55M=",
-        "owner": "code-yeongyu",
-        "repo": "oh-my-openagent",
-        "rev": "9b85b90dc4e3e6593e35ca3830b0c2c92f1d1656",
+        "lastModified": 1796274078,
+        "narHash": "sha256-/LHsz7DChO4xp8KAH1PmQHkuMDOcktX2BinReOVs77k=",
+        "owner": "backnotprop",
+        "repo": "pstack",
+        "rev": "0bd986baf1396abce4fdfbf9b9fad072c9ef1c5c",
         "type": "github"
       },
       "original": {
-        "owner": "code-yeongyu",
-        "repo": "oh-my-openagent",
+        "owner": "backnotprop",
+        "repo": "pstack",
         "type": "github"
       }
     },
     "root": {
       "inputs": {
-        "agent-skills": "agent-skills",
         "agent-skills-nix": "agent-skills-nix",
-        "anthropic-skills": "anthropic-skills",
-        "ast-grep-skill": "ast-grep-skill",
         "darwin": "darwin",
         "home-manager": "home-manager",
         "homebrew-bundle": "homebrew-bundle",
@@ -271,9 +220,9 @@
         "nix-homebrew": "nix-homebrew",
         "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs",
-        "oh-my-openagent": "oh-my-openagent",
+        "pstack": "pstack",
         "sops-nix": "sops-nix",
-        "superpowers": "superpowers"
+        "uizze": "uizze"
       }
     },
     "sops-nix": {
@@ -296,19 +245,19 @@
         "type": "github"
       }
     },
-    "superpowers": {
+    "uizze": {
       "flake": false,
       "locked": {
-        "lastModified": 1793744227,
-        "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI=",
-        "owner": "obra",
-        "repo": "superpowers",
-        "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "lastModified": 1796236605,
+        "narHash": "sha256-kRoY0Ct3veRJ7N/50FVJb9Uq33W2SgXfUlFIwLi+tqY=",
+        "owner": "uizze",
+        "repo": "uizze",
+        "rev": "63e3b0903250dcbefbd13dbcd212afadafc52850",
         "type": "github"
       },
       "original": {
-        "owner": "obra",
-        "repo": "superpowers",
+        "owner": "uizze",
+        "repo": "uizze",
         "type": "github"
       }
     }

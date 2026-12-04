@@ -16,7 +16,9 @@
 
 - **Editor extensions are only ever added.** Removing IDs from `modules/home/editors/vscode/extensions.txt` or Zed's `auto_install_extensions` does not uninstall. Do it in the editor instead.
 
-- **Agent skills and configs are overwritten on switch.** Custom skills live in `modules/home/agents/skills/`, and third-party skills are allowlisted via `sources` and `skills.enable` in `modules/home/agents/skills.nix`. Changes made directly in any of the six install targets (`agents`, `cursor`, `codex`, `opencode`, `antigravity`, `copilot` across `~/.agents`, `~/.cursor`, `~/.codex`, `~/.config/opencode`, `~/.gemini/antigravity-cli`, and `~/.copilot`) won't survive.
+- **Agent skills and configs are overwritten on switch.** `nix-darwin-home-manager` and `exercism-codecrafters-python-mentor` live in `modules/home/agents/skills/` and are always installed. An uncommented id in the Matt Pocock, pstack, or Uizze lists in `modules/home/agents/skills.nix` is installed; comment the line to leave that skill out. The Uizze skills (`anti-ui-slop`, `image-to-ui`, `ui-design`, `ui-radar`, `uizze-ui`) replace the old vendored `ui-taste`. The enabled install targets are Codex (`~/.codex/skills`) and Copilot (`~/.copilot/skills`). Changes made directly in those directories won't survive.
+
+- **Codex skills sync needs a marker the first time.** `symlink-tree` keeps `~/.codex/skills/.system` and refuses a non-empty skills directory with no `.agent-skills-managed.json`. `nixswitch` is `sudo -H`, so `AGENT_SKILLS_FORCE` does not reach the script. Write that marker once (`schemaVersion` 1, `managedBy` `agent-skills-nix`, `mode` `global`, `structure` `symlink-tree`, non-empty `bundle` and `target`). Sync rewrites the marker and leaves `.system` in place.
 
 - **Stale `.hm-bak` blocks the switch.** Delete the leftover `*.hm-bak` and retry.
 

@@ -37,29 +37,16 @@
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    agent-skills = {
-      url = "github:addyosmani/agent-skills";
-      flake = false;
-    };
-    anthropic-skills = {
-      url = "github:anthropics/skills";
-      flake = false;
-    };
-    superpowers = {
-      url = "github:obra/superpowers";
-      flake = false;
-    };
-    ast-grep-skill = {
-      url = "github:code-yeongyu/ast-grep-skill";
-      flake = false;
-    };
-    oh-my-openagent = {
-      url = "github:code-yeongyu/oh-my-openagent";
-      flake = false;
-    };
-
     mattpocock-skills = {
       url = "github:mattpocock/skills";
+      flake = false;
+    };
+    pstack = {
+      url = "github:backnotprop/pstack";
+      flake = false;
+    };
+    uizze = {
+      url = "github:uizze/uizze";
       flake = false;
     };
   };
