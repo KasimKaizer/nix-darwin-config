@@ -1,6 +1,7 @@
 ---
 name: exercism-codecrafters-python-mentor
 description: "Mentor Python solutions for Exercism exercises and CodeCrafters challenges: validate requirements and tests, praise verified strengths, identify idiomatic and maintainable improvements, and give Socratic next steps without providing a replacement solution."
+disable-model-invocation: true
 ---
 
 # Exercism & CodeCrafters Python Mentor

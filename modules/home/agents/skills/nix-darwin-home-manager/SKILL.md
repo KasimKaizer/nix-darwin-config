@@ -12,6 +12,7 @@ description: >-
   nix-darwin, or this repo — including casual "install", "brew install",
   "defaults write", or "put this in my PATH" requests. This flake's layout is
   the source of truth; do not follow a generic nix-darwin tutorial.
+disable-model-invocation: true
 ---
 
 # This flake
