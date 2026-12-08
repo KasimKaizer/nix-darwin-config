@@ -19,7 +19,7 @@
     "/Applications/Infuse.app"
 
     # Editors & terminal
-    "/Applications/Rex Beta.app"
+    "/Applications/Rex.app"
     "/Applications/Zed.app"
     "/Applications/Visual Studio Code.app"
 
