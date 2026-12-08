@@ -16,7 +16,9 @@
 
 - **Editor extensions are only ever added.** Removing IDs from `modules/home/editors/vscode/extensions.txt` or Zed's `auto_install_extensions` does not uninstall. Do it in the editor instead.
 
-- **Agent skills are synced on switch.** `modules/home/agents/skills.nix` installs local skills, Browser Use, and the enabled Matt Pocock and pstack skills for Codex, Grok Build, Copilot CLI, and Antigravity. Edit `modules/home/agents/agents.nix` for shared MCPs and approval settings.
+- **Agent skills are synced on switch.** `modules/home/agents/skills.nix` installs local skills, Browser Use, and the enabled Matt Pocock and pstack skills for Pi, Codex, Grok Build, Copilot CLI, and Antigravity. Edit `modules/home/agents/agents.nix` for shared MCPs and approval settings.
+
+- **Pi signs into ChatGPT separately.** In Pi, run `/login openai` and choose **Sign in with ChatGPT**. Pi installs the pinned subagent and web-search extensions on startup. Web search uses the existing SOPS keys for Exa and Parallel. It tries Exa first and falls back to Parallel on retryable errors or unusable results.
 
 - **Browser Use needs Chrome's one-time remote-debugging grant.** Enable “Allow remote debugging for this browser instance” at `chrome://inspect/#remote-debugging` and accept Chrome's first connection prompt. The shared MCP uses `browser-use --cli-mcp`, which attaches to Chrome's existing profile; the legacy `--mcp` mode starts a separate temporary Chromium.
 

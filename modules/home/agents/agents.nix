@@ -60,9 +60,21 @@ let
       ;
     mcpServers = lib.mapAttrs toCodex mcpServers;
   };
+
+  piConfig = import ./pi.nix {
+    inherit
+      config
+      lib
+      pkgs
+      mcpServers
+      ;
+  };
 in
 {
-  imports = [ codexConfig ];
+  imports = [
+    codexConfig
+    piConfig
+  ];
 
   # Grok exposes Plan mode as a launch flag.
   home.shellAliases.grok = "grok --no-plan";
