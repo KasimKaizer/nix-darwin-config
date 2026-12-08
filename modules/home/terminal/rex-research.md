@@ -1,0 +1,29 @@
+# Rex project navigation and Codex
+
+Checked on 2026-12-08. The installed Mac app reports **1.0.0 (2275)**. Superlogical opened downloads on December 3, and its Mac changelog also lists a December 5 preview, **1.0.1-preview.1 (2304)**. Check the app and server versions separately when testing an action. [Release announcement](https://www.superlogical.com/updates/rex-available-to-everyone), [Mac changelog](https://www.superlogical.com/rex/changelog?platform=mac)
+
+## Directory and project navigation
+
+| What you want | Rex action |
+| --- | --- |
+| Search for a folder from Rex | **Go to Directory…** (⇧⌘G, `pane.go_to_directory`). If terminal Find is open, the shortcut goes to its previous match. Option-Return copies the selected path shell-escaped. [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions#action-pane-go-to-directory), [Mac changelog](https://www.superlogical.com/rex/changelog?platform=mac) |
+| Insert a file or folder path at the prompt | **Insert Path…** (⌃⌘I). Rex can complete a path you already typed and show recently selected paths per host. [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions#action-pane-insert-path), [Mac settings](https://www.superlogical.com/rex/docs/reference/mac-settings#integrated-path-browser) |
+| Return to an open project workspace | **Change Session…** (⌘K). The optional **New quick switcher** also offers **Go to Anything…** (⌘P) for existing sessions, tabs and panes. [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions#session), [Mac settings](https://www.superlogical.com/rex/docs/reference/mac-settings#experimental-features) |
+| Start a session or tab from Finder | **New Rex Session at Folder** or **New Rex Tab at Folder** in Finder’s context menu and Services. [Mac changelog](https://www.superlogical.com/rex/changelog?platform=mac) |
+
+Rex describes a session as a workspace for related work, a server window as a tab, and a block as a pane. The public action reference specifies **Go to Directory…** for folder navigation. **Switch Project…** is the working project-session action on this Mac. The reference has no entry named **Project Window** and leaves session reuse by directory unspecified. [Rex terminology](https://www.superlogical.com/rex/docs/what-is-rex#sessions-windows-and-blocks), [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
+
+For a curated project or worktree list, `rex.ui.pick` displays the choices in Rex’s own filterable command palette. The Mac client added support in `0.1.0-preview.32` (2042), and prompts require control API revision 17. Put the call inside a named action’s `run` method. The docs show an **Open project** example that takes a folder choice and creates a terminal tab at that path. The caller supplies the items and decides whether to create or select a session. [Custom UI](https://www.superlogical.com/rex/docs/customize/custom-ui#asking-for-a-choice), [Mac changelog](https://www.superlogical.com/rex/changelog?platform=mac)
+
+## Codex
+
+Run `co` from the project shell for a new conversation or `cor` for the Codex resume picker. These aliases already use the repository’s `lean` profile. Codex filters its resume list by the working directory by default. Rex can supply status indicators and notifications independently of its optional agent skill, which teaches Codex how to operate Rex. The Rex SessionStart hook supplies workspace context after approval in Codex’s `/hooks` menu. Agent-driven session naming is optional and can be left off to keep project labels stable. [Repository Codex configuration](../agents/codex.nix), [Codex picker source](https://github.com/openai/codex/blob/main/codex-rs/tui/src/resume_picker.rs), [Rex agent setup](https://www.superlogical.com/rex/docs/automate/agent-skill#agent-setup), [Rex notifications](https://www.superlogical.com/rex/docs/reference/mac-settings#program-activity)
+
+Use explicit Codex resume when a server restart ends the process. Rex can restore its workspace and ships a `codex resume <uuid>` trust rule, but its support table still lists Codex as a program that does not report a resume command. The rule lists no preserved flags, so keep the explicit `lean` launch and resume commands. [Session Restore](https://www.superlogical.com/rex/docs/features/session-restore#programs-that-resume), [Built-in resume rules](https://www.superlogical.com/rex/docs/customize/resume-rules#built-in-rules)
+
+## Public configurations
+
+- Sam Natale’s dotfiles collect directories from two roots with `find` and `fzf`, then open or select a session using a path-derived label. The accompanying walkthrough shows the floating terminal setup. [Project picker source](https://raw.githubusercontent.com/smnatale/dotfiles/main/rex/.config/rex/open-project.sh), [Walkthrough](https://www.youtube.com/watch?v=9U0aJ1UbQy8)
+- LockeAG’s configuration generates per-project session actions and adds fish, `fzf`, `jq`, and zoxide for its broader workflow. The author tested with Mac build 1541, which predates the native Lua prompt. [Configuration README](https://github.com/LockeAG/rex-config), [Project actions](https://github.com/LockeAG/rex-config/blob/main/projects.lua)
+- `rex-worktrunk` adds worktree creation and removal alongside switching. It uses a floating `fzf` picker and Worktrunk to provide those Git operations. [Project README](https://github.com/haxybaxy/rex-worktrunk), [Lua actions](https://github.com/haxybaxy/rex-worktrunk/blob/main/init.lua)
+- Flavio Copes describes using Codex in Rex and building a project layout from a single `rex.ui.pick` action. In a public discussion, a beta user describes starting from the defaults and remapping only pane navigation. [Workflow report](https://flaviocopes.com/rex/#how-i-am-using-rex-and-where-it-is-a-poor-fit), [First impressions](https://www.reddit.com/r/Ghostty/comments/1xr2gmj/first_impressions_of_using_rex_opening_splits_is/)
