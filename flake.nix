@@ -49,6 +49,10 @@
       url = "github:uizze/uizze";
       flake = false;
     };
+    browser-use = {
+      url = "github:browser-use/browser-use/f109c3840bbbc707277928d5ffc0b3d3626f261b";
+      flake = false;
+    };
   };
 
   outputs =

@@ -16,7 +16,9 @@
 
 - **Editor extensions are only ever added.** Removing IDs from `modules/home/editors/vscode/extensions.txt` or Zed's `auto_install_extensions` does not uninstall. Do it in the editor instead.
 
-- **Agent skills and configs are overwritten on switch.** `nix-darwin-home-manager` and `exercism-codecrafters-python-mentor` live in `modules/home/agents/skills/` and are always installed. An uncommented id in the Matt Pocock, pstack, or Uizze lists in `modules/home/agents/skills.nix` is installed; comment the line to leave that skill out. The Uizze skills (`anti-ui-slop`, `image-to-ui`, `ui-design`, `ui-radar`, `uizze-ui`) replace the old vendored `ui-taste`. The enabled install targets are Codex (`~/.codex/skills`) and Copilot (`~/.copilot/skills`). Changes made directly in those directories won't survive.
+- **Agent skills are synced on switch.** `modules/home/agents/skills.nix` installs local skills, Browser Use, and the enabled Matt Pocock and pstack skills for Codex, Grok Build, Copilot CLI, and Antigravity. Edit `modules/home/agents/agents.nix` for shared MCPs and approval settings.
+
+- **Browser Use needs Chrome's one-time remote-debugging grant.** Enable “Allow remote debugging for this browser instance” at `chrome://inspect/#remote-debugging` and accept Chrome's first connection prompt. The shared MCP uses `browser-use --cli-mcp`, which attaches to Chrome's existing profile; the legacy `--mcp` mode starts a separate temporary Chromium.
 
 - **Codex skills sync needs a marker the first time.** `symlink-tree` keeps `~/.codex/skills/.system` and refuses a non-empty skills directory with no `.agent-skills-managed.json`. `nixswitch` is `sudo -H`, so `AGENT_SKILLS_FORCE` does not reach the script. Write that marker once (`schemaVersion` 1, `managedBy` `agent-skills-nix`, `mode` `global`, `structure` `symlink-tree`, non-empty `bundle` and `target`). Sync rewrites the marker and leaves `.system` in place.
 

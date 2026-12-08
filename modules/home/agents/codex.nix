@@ -3,6 +3,7 @@
   pkgs,
   homeDirectory,
   flakeDir,
+  mcpServers,
 }:
 {
   home.shellAliases = {
@@ -52,6 +53,8 @@
 
       sandbox_workspace_write.network_access = false;
 
+      mcp_servers = mcpServers;
+
       desktop = {
         followUpQueueMode = "steer";
         conversationDetailMode = "STEPS_PROSE";
@@ -92,7 +95,7 @@
 
       plugins = {
         "codex-app-tools@openai-bundled".enabled = true;
-        "browser@openai-bundled".enabled = true;
+        "browser@openai-bundled".enabled = false;
         "unified-computer-use@openai-bundled".enabled = true;
         "code-review@openai-bundled".enabled = true;
         "visualize@openai-bundled".enabled = true;

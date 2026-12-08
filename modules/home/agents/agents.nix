@@ -7,26 +7,49 @@
 }:
 let
   homeDirectory = config.home.homeDirectory;
+  jsonFormat = pkgs.formats.json { };
 
-  remote = url: token: {
-    transport = "http";
-    inherit url;
-    headers = lib.optionalAttrs (token != null) {
-      Authorization = "Bearer ${token}";
+  remote =
+    url: token:
+    {
+      inherit url;
+    }
+    // lib.optionalAttrs (token != null) {
+      headers.Authorization = "Bearer ${token}";
     };
-  };
 
-  # Shared by the remaining agent clients. Each client adapts this shape.
   mcpServers = {
     context7 = remote "https://mcp.context7.com/mcp" config.sops.placeholder.zed_context7_api_key;
     grep_app = remote "https://mcp.grep.app" null;
+    browser-use = {
+      command = lib.getExe pkgs.uv;
+      args = [
+        "tool"
+        "run"
+        "--from"
+        "git+https://github.com/browser-use/browser-use.git@f109c3840bbbc707277928d5ffc0b3d3626f261b"
+        "browser-use"
+        "--cli-mcp"
+      ];
+    };
   };
 
-  toCopilot = _: server: {
-    type = "http";
-    inherit (server) url headers;
-    tools = [ "*" ];
-  };
+  toCodex =
+    _: server:
+    removeAttrs server [ "headers" ]
+    // lib.optionalAttrs (server ? headers) { http_headers = server.headers; };
+
+  toCopilot =
+    _: server:
+    server
+    // {
+      type = if server ? url then "http" else "local";
+      tools = lib.lists.singleton "*";
+    };
+
+  toAntigravity =
+    _: server:
+    if server ? url then removeAttrs server [ "url" ] // { serverUrl = server.url; } else server;
 
   codexConfig = import ./codex.nix {
     inherit
@@ -35,32 +58,75 @@ let
       homeDirectory
       flakeDir
       ;
+    mcpServers = lib.mapAttrs toCodex mcpServers;
   };
 in
 {
   imports = [ codexConfig ];
 
-  # sops-nix renders templates after this activation entry. Ensure target
-  # directories exist even for clients that have not been launched yet.
-  home.activation.mcpConfigDirectories = lib.hm.dag.entryBefore [ "sops-nix" ] ''
-    $DRY_RUN_CMD ${pkgs.coreutils}/bin/mkdir -p \
-      "${homeDirectory}/.codex" \
-      "${homeDirectory}/.copilot"
-  '';
+  # Grok exposes Plan mode as a launch flag.
+  home.shellAliases.grok = "grok --no-plan";
 
-  sops.secrets = {
-    zed_context7_api_key = { };
+  home.packages = lib.lists.singleton pkgs.uv;
+
+  home.file = {
+    ".copilot/settings.json".source = jsonFormat.generate "copilot-settings.json" {
+      defaultMode = "autopilot";
+      defaultPermissionMode = "assisted";
+      disabledMcpServers = [
+        "github-mcp-server"
+        "githubiq"
+        "workiq"
+        "github-copilot-browser"
+      ];
+    };
+
+    ".gemini/antigravity-cli/settings.json".source = jsonFormat.generate "antigravity-settings.json" {
+      agentMode = "auto";
+    };
   };
 
-  # home.file would store the sops placeholder literally. Templates substitute it
-  # at activation, so the Context7 bearer token is the vault secret.
-  sops.templates."copilot-mcp-config.json" = {
-    path = "${homeDirectory}/.copilot/mcp-config.json";
-    mode = "0600";
-    content =
-      builtins.toJSON {
-        mcpServers = lib.mapAttrs toCopilot mcpServers;
-      }
-      + "\n";
+  sops.secrets.zed_context7_api_key = { };
+
+  sops.templates = {
+    "copilot-mcp-config.json" = {
+      path = "${homeDirectory}/.copilot/mcp-config.json";
+      mode = "0600";
+      content = builtins.toJSON { mcpServers = lib.mapAttrs toCopilot mcpServers; } + "\n";
+    };
+
+    "grok-managed-config.toml" = {
+      path = "${homeDirectory}/.grok/managed_config.toml";
+      mode = "0600";
+      file = (pkgs.formats.toml { }).generate "grok-managed-config.toml" {
+        features = {
+          ask_user_question = false;
+          image_gen = true;
+          video_gen = false;
+        };
+
+        mcp_servers = mcpServers;
+
+        plugins.disabled = lib.lists.singleton "browser-use";
+
+        skills.disabled = [
+          "build-with-ai"
+          "game-assets"
+          "imagine-video"
+          "resume-claude"
+          "resume-codex"
+          "resume-cursor"
+          "resume-grok"
+        ];
+
+        ui.permission_mode = "auto";
+      };
+    };
+
+    "antigravity-mcp-config.json" = {
+      path = "${homeDirectory}/.gemini/config/mcp_config.json";
+      mode = "0600";
+      content = builtins.toJSON { mcpServers = lib.mapAttrs toAntigravity mcpServers; } + "\n";
+    };
   };
 }

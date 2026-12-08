@@ -37,6 +37,23 @@
         "type": "github"
       }
     },
+    "browser-use": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796198789,
+        "narHash": "sha256-Oiw4Ox152dxP6igT/XBClDsRKBFmVPAEGPvdqTnHBDw=",
+        "owner": "browser-use",
+        "repo": "browser-use",
+        "rev": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "browser-use",
+        "repo": "browser-use",
+        "rev": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
+        "type": "github"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -211,6 +228,7 @@
     "root": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
+        "browser-use": "browser-use",
         "darwin": "darwin",
         "home-manager": "home-manager",
         "homebrew-bundle": "homebrew-bundle",

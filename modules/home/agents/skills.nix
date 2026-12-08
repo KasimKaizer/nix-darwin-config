@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   ...
 }:
 let
@@ -34,7 +35,7 @@ let
     "mattpocock/engineering/research"
     "mattpocock/engineering/pr"
     "mattpocock/engineering/retro"
-    # "mattpocock/engineering/wizard"
+    "mattpocock/engineering/wizard"
     "mattpocock/productivity/handoff"
     "mattpocock/productivity/teach"
     # "mattpocock/productivity/to-questionnaire"
@@ -65,6 +66,8 @@ let
     # "uizze/ui-radar"
     # "uizze/uizze-ui"
   ];
+
+  browserUse = [ "browser-use/browser-use" ];
 
   skillTarget = dest: {
     enable = true;
@@ -108,11 +111,30 @@ in
         filter.maxDepth = 1;
       };
 
+      browser-use = {
+        # github:browser-use/browser-use
+        path = inputs.browser-use;
+        subdir = "browser_use/skills";
+        idPrefix = "browser-use";
+        filter.maxDepth = 1;
+      };
     };
 
     skills = {
       enableAll = [ "local" ];
-      enable = mattpocock ++ pstack ++ uizze;
+      # Antigravity looks for SKILL.md one directory below its skills root.
+      explicit = lib.genAttrs (mattpocock ++ pstack ++ uizze ++ browserUse) (
+        id:
+        let
+          inherit (lib.lists) head tail;
+          parts = lib.splitString "/" id;
+        in
+        {
+          from = head parts;
+          path = lib.concatStringsSep "/" (tail parts);
+          rename = baseNameOf id;
+        }
+      );
     };
 
     # symlink-tree keeps /.system. An existing ~/.codex/skills without
@@ -120,6 +142,8 @@ in
     targets = {
       codex.enable = true;
       copilot = skillTarget ".copilot/skills";
+      grok = skillTarget ".grok/skills";
+      antigravity = skillTarget ".gemini/config/skills";
     };
   };
 }
