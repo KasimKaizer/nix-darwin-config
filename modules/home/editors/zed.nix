@@ -27,11 +27,13 @@ let
         "@ZED_DIR@"
         "@CODEX@"
         "@PYTHON@"
+        "@UV@"
       ]
       [
         zedDir
         (lib.getExe pkgs.codex)
         "${pkgs.python3}/bin/python3"
+        (lib.getExe pkgs.uv)
       ];
 
   settingsContent = builtins.readFile ./zed/settings.json;

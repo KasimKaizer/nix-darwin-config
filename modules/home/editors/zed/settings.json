@@ -25,6 +25,17 @@
       "enabled": true,
       "url": "https://mcp.grep.app",
     },
+    "browser-use": {
+      "command": "@UV@",
+      "args": [
+        "tool",
+        "run",
+        "--from",
+        "git+https://github.com/browser-use/browser-use.git@f109c3840bbbc707277928d5ffc0b3d3626f261b",
+        "browser-use",
+        "--cli-mcp",
+      ],
+    },
   },
 
   // ============================================================================
