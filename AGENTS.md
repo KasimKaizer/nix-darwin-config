@@ -1,73 +1,42 @@
-# Agent Instructions
+# Agent instructions
 
-Multi-host macOS flake (`nix-darwin` + `home-manager` + `nix-homebrew` + `sops-nix`). `flake.nix:hosts.<name>` → `darwinConfigurations.<name>`. Primary host `inferno` (`ew`, `aarch64-darwin`). Secrets live in a private vault (`inputs.nix-secrets`).
+## Edit the configuration
 
-## Workflow
+1. Run `git status --short`. Search for the requested name and aliases with `rg`.
+2. Read the module that defines the setting and check its `default.nix` import list. For a new setting, use the [module map](modules/home/agents/skills/nix-darwin-home-manager/SKILL.md#classify).
+3. For Nix edits, read the [Nix conventions](NIX-STYLE.md). Use Nix MCP to verify package names and options.
+4. Edit the module that defines the setting. Import any new module. Leave unrelated files alone.
+5. If you add a Nix file, ask before running `git add -N`. If the file stays untracked, report that flake evaluation excludes it.
+6. Run the [verification checks](#verify-the-changes). Once the Nix checks pass, tell the user to run `nixswitch`. Never run `nixswitch` yourself.
 
-1. **Search first.** `rg <name>` + `git status --short`. If it exists, edit that owner — don't duplicate.
-2. **Read the owner** and its `default.nix` imports. Match existing style. New module → must be imported.
-3. **Edit once**, small and in the imported owner. Don't touch unrelated files. New `.nix` file → use `git add -N` before `nix eval` only with user approval (flakes ignore untracked files); otherwise report that the untracked file cannot be included in flake evaluation.
-4. Use Nix MCP for package/option facts — don't rely on training data.
-5. `nix fmt` then `nix flake check --no-build` and `nix eval .#darwinConfigurations.<hostname>.config.system.build.toplevel.drvPath`. Tell user `nixswitch` — never run it.
+## Verify the changes
 
-## Where to put things
+Run `git diff --check`. If `git status --short` shows staged changes, also run `git diff --cached --check`.
 
-| What | Where |
-|---|---|
-| Host facts (`system`, `username`, `timezone`) | `flake.nix` |
-| Host-only overrides | `hosts/<hostname>/` |
-| System (defaults, Dock, fonts, homebrew, shells) | `modules/darwin/` |
-| User (shell, terminal, editors, tools, agents) | `modules/home/` |
-| Secrets (vault is private, wiring is `sops.*` in owning module) | `sops.secrets` / `sops.templates` |
+For Nix changes, run these commands in order. Replace `<hostname>` with the target host's key in `flake.nix`.
 
-Details: `README.md` (bootstrap), `CAVEATS.md` (warnings).
+1. `nix fmt`
+2. `nix flake check --no-build`
+3. `nix eval .#darwinConfigurations.<hostname>.config.system.build.toplevel.drvPath`
 
-## Code Style
+For Homebrew changes, evaluate the target host's `homebrew.brews` and `homebrew.casks` before you recommend `nixswitch`. Homebrew uses `cleanup = "zap"` to remove undeclared packages.
 
-Write readable, intuitive, followable, idiomatic code — not the shortest or smartest. A new team member should understand the change faster than the original.
+If you add overlapping packages to one `home.packages` profile, run the [package collision check](modules/home/agents/skills/nix-darwin-home-manager/SKILL.md#package-profile-collision-checks).
 
-## Nix Development
-
-- Use Git for version control. Prefer modern `nix` CLI commands such as `nix build`, `nix eval`, and `nix flake check`; avoid legacy commands such as `nix-build`.
-- Never call `builtins.getFlake`; use flake references through the `nix` CLI. Avoid searching `/nix/store` directly. If store source lookup is necessary, run `nix flake archive --json` separately and use its literal output path in a later command; do not combine archive and search in one command.
-- Prefer `jq` over Python for processing JSON from commands when it is sufficient.
-- Follow this flake's `darwinConfigurations` and explicit module imports. Do not migrate to flake-parts/Dendritic auto-discovery or `.mod.nix` files unless explicitly requested; new modules must be imported.
-
-## Nix Style
-
-- Prefer `lib.lists.singleton` for a one-item list. In `let` bindings, inherit library functions from their specific namespace (for example, `inherit (lib.lists) head;`); use `inherit (lib) name;` for top-level functions.
-- In shell aliases, prefer `${lib.getExe pkgs.<package>}` over bare command names; bind the executable once if it is reused.
-- Leave a blank line between unrelated options. When one module defines these categories, order them as environment variables, aliases, packages, XDG configuration, then program-specific configuration.
-- Do not bind values in `let` that duplicate configurable module options. When an option is set through `config.*`, refer to it through `config.*`; `let` bindings are appropriate for computed derivations, helpers, and reused `getExe` values.
-- Prefer destructured attribute-set arguments when they improve clarity.
-- Prefix multiline code strings with a language comment, such as `/* bash */ ''`.
-- Write category comments in uppercase without a period (for example, `# DOCK`).
-- Prefer applying `lib.mkIf` to individual options rather than wrapping a whole attribute set when both forms are equivalent.
-- Use `darwin`, not `macos`, in filenames and module names.
-- Define inline packages with `pkgs.callPackage` and destructured arguments. Keep a package definition in its own imported file/module when it is a separate concern; write inline source with `writeText` directly in the `src` attribute instead of an extra `let` binding.
-- In modules that define both `darwinModules` and other module types, put `darwinModules` first.
-- Prefer library functions or module options over direct `builtins.*` calls when an equivalent exists, but keep necessary builtins used by this flake (for example, `builtins.toJSON`). Avoid `rec`; use `let` bindings or an explicit fixpoint helper if recursion is unavoidable.
-- Prefer long-form CLI options in scripts and documented commands when available; short options are fine for interactive use. For paths that must preserve derivation context, use `"${path}"` rather than `toString`.
-
-## Git Commits
-
-- Follow the repository's established message style: prefer `<area>: <Capitalized imperative summary>` with no trailing period. Use a useful area, often path-like, as in `agents/opencode: Stage OpenAI OAuth in sandbox`, `editors/zed: Update Zed AI model defaults`, `homebrew: Disable Ollama app cask`, and `flake: Update flake inputs`.
-- Keep each commit focused on one logical change. Related changes can span multiple files; do not impose an arbitrary file-count or line-count limit.
-- Add a concise body when the subject alone does not capture important motivation, scope, constraints, or behavior-preservation details. Do not restate the diff just to make a message longer.
-- Only stage or commit after explicit user approval. Once approved, inspect `git status --short` and the staged diff, stage only files for the approved change, check for secrets and unrelated changes, and run the relevant verification before committing. Never include pre-existing user changes in a commit without approval.
+When you need to build, prefer `nix build --no-link`. Report any checks you skip.
 
 ## Guardrails
 
-- No `brew install`/`brew tap`/`mas install` — `cleanup = "zap"` will undo it.
-- Before recommending a switch after changing Homebrew declarations, evaluate the target host's `homebrew.brews` and `homebrew.casks`; `cleanup = "zap"` removes undeclared packages.
-- No `defaults write` for keys in `modules/darwin/`.
-- No plaintext secrets, no `builtins.readFile` on vault paths, no decrypting vault into chat. Vault is private (`inputs.nix-secrets`); use `sops.secrets` + `config.sops.placeholder.*`. Avoid passing plaintext secret values in shell arguments or history; use SOPS editor, file, or stdin workflows.
-- Don't hardcode `/Users/ew` or host facts — use `inputs`/`hostname`/`homeDirectory`/`flakeDir` from `specialArgs`.
-- Don't bump `home.stateVersion` / `system.stateVersion`.
-- Never run `nixswitch`, `nixup`, `nixgc`, `git add/commit/push`, or destructive git without approval.
+- Declare Homebrew changes in Nix. Do not run `brew install`, `brew tap`, or `mas install`.
+- Change managed macOS defaults in `modules/darwin/`, not with `defaults write`.
+- Edit Zed and VS Code settings in `modules/home/editors/`. Edit agent configuration and skills in `modules/home/agents/`. Do not edit deployed copies.
+- Keep secret values out of this repo. Store them in the private vault at `inputs.nix-secrets`. Follow the [SOPS guide](modules/home/agents/skills/nix-darwin-home-manager/references/secrets.md) for `sops.secrets`, `sops.templates`, and `config.sops.placeholder.*`. Never read vault paths with `builtins.readFile` or decrypt vault contents into chat. Use the SOPS editor, a file, or standard input to keep plaintext out of shell arguments and history.
+- Keep `darwinConfigurations` and explicit module imports unless the user requests a migration. Leave `home.stateVersion` and `system.stateVersion` unchanged.
+- Get explicit user approval before you stage, commit, push, or run a destructive Git command. Ask before you run `nixup` or `nixgc`.
 
-Treat flake-managed client configuration as generated outputs, not source. Zed and VS Code settings come from `modules/home/editors/`; agent configs and skills come from `modules/home/agents/`. Do not edit deployed copies such as `~/.config/zed`, VS Code User settings, `~/.agents`, `~/.codex`, `~/.gemini/config/mcp_config.json`, `~/.gemini/antigravity-cli`, or `~/.copilot` directly.
+## Git commits
 
-## Verify
-
-`git diff --check` (and `--cached` if staged). For Nix: `nix fmt` → `nix flake check --no-build` → `nix eval`. For explicit builds, prefer `nix build --no-link` to avoid leaving a `result` symlink in the repository. Report what you skipped. See skill for collision checks.
+- Prefer `<area>: <Capitalized imperative summary>` without a final period. Example: `agents/opencode: Stage OpenAI OAuth in sandbox`.
+- Commit one logical change at a time. Add a short body if the subject omits why the change is needed or what it must preserve.
+- Before you stage, check `git status --short` and `git diff --cached`. Stage only approved changes. Get approval before you include pre-existing edits.
+- Before you commit, check `git diff --cached` for secrets and unrelated changes. Run the relevant verification checks.
