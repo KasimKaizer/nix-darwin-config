@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   ...
@@ -141,7 +142,10 @@ in
     # .agent-skills-managed.json aborts activation; see CAVEATS.md.
     targets = {
       codex.enable = true;
-      pi.enable = true;
+      pi = {
+        enable = true;
+        dest = "${config.programs.pi-coding-agent.configDir}/skills";
+      };
       copilot = skillTarget ".copilot/skills";
       grok = skillTarget ".grok/skills";
       antigravity = skillTarget ".gemini/config/skills";
