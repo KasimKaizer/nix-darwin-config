@@ -52,6 +52,20 @@ in
     };
   };
 
+  home.file."${config.programs.pi-coding-agent.configDir}/extensions/rex-diff.ts".text = /* typescript */ ''
+    import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
+    export default function (pi: ExtensionAPI) {
+      pi.registerCommand("diff", {
+        description: "Open the Git diff in Helix in a Rex split",
+        handler: async (_args, ctx) => {
+          const { code, stderr } = await pi.exec("helix-git-diff", [], { cwd: ctx.cwd });
+          if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the diff pane.", "error");
+        },
+      });
+    }
+  '';
+
   home.activation.piSubagentsSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
     lib.hm.generators.mkImpureConfigMerger {
       inherit pkgs;
