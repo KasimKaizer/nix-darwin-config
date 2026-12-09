@@ -81,11 +81,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796710576,
-        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
+        "lastModified": 1796790674,
+        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
+        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796745588,
-        "narHash": "sha256-3S4Hiwu5hVub4qle8OzSqBpW7uAHjbr2f58SsTiivBw=",
+        "lastModified": 1796797630,
+        "narHash": "sha256-eMUOrc8ZqMBYPkccsjPx3ZXro0D6lTXUk6RYlJMZScg=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "02408bbc9d34d4c6540b9ed806f7d72877d6119b",
+        "rev": "7e89c0f779dade2d67a05c6d695897f8f244c862",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796744033,
-        "narHash": "sha256-94SQhOur71puYXzqJlEW58RSwAmjY9o7iJ1Z5HKN72w=",
+        "lastModified": 1796802833,
+        "narHash": "sha256-cO0RbtkILCMpIybxOTNLgP9t1vrQH4f/qzaieHWtsoY=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "2c11a06da8efd46bb09fe63088c3279d2c4782c2",
+        "rev": "66addd683d8586adae3dbf0477d38a70c5f19fc8",
         "type": "github"
       },
       "original": {
@@ -180,11 +180,11 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1789842633,
-        "narHash": "sha256-ZAJdQDT8aoSmSu+OeKs+BeWTAcoDPqdUcK9nZsJeCsc=",
+        "lastModified": 1796751212,
+        "narHash": "sha256-B18Lm6DqEVQpOFgxrwHNLM/hN0cyXex9DMOyafEmGsY=",
         "ref": "refs/heads/main",
-        "rev": "deb7dbe917fa4d9e2edbceeff3c5fe1e3993eaa1",
-        "revCount": 10,
+        "rev": "620eb032a5b56d4236e7125f8f2f99f6acd0ec6a",
+        "revCount": 11,
         "type": "git",
         "url": "ssh://git@github.com/KasimKaizer/nix-secrets.git"
       },
@@ -195,11 +195,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796307004,
-        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
+        "lastModified": 1796459985,
+        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
         "type": "github"
       },
       "original": {
