@@ -58,6 +58,11 @@ let
   pstack = [
     "pstack/unslop"
     "pstack/technical-writing"
+    "pstack/sharpen"
+    "pstack/create-verification-skill"
+    "pstack/create-formal-verification-skill"
+    "pstack/maintain-verification-skill"
+    "pstack/maintain-formal-verification-skill"
   ];
 
   uizze = [
