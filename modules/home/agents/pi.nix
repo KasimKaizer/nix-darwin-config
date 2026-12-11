@@ -47,6 +47,7 @@ in
       packages = [
         "npm:@narumitw/pi-usage@0.70.5"
         "npm:@tintinweb/pi-subagents@0.26.3"
+        "npm:pi-github-copilot-auto@0.5.0"
         "npm:pi-web-access@0.48.0"
       ];
     };
