@@ -12,6 +12,13 @@ let
   ];
   readSecret =
     name: "!${lib.getExe' pkgs.coreutils "cat"} ${lib.escapeShellArg config.sops.secrets.${name}.path}";
+
+  rexGitLog = pkgs.writeShellScript "rex-git-log" ''
+    set -eu
+    exec "''${REX_BIN_DIR:+$REX_BIN_DIR/}rex" split -b "''${REX_BLOCK:?Run rex-git-log inside Rex}" \
+      --split=right --keep-open --label "Git Log" -c "$PWD" -- \
+      ${lib.getExe pkgs.git} --no-pager log --graph --decorate --oneline --all
+  '';
 in
 {
   programs.pi-coding-agent = {
@@ -53,7 +60,7 @@ in
     };
   };
 
-  home.file."${config.programs.pi-coding-agent.configDir}/extensions/rex-diff.ts".text = /* typescript */ ''
+  home.file."${config.programs.pi-coding-agent.configDir}/extensions/rex.ts".text = /* typescript */ ''
     import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
     export default function (pi: ExtensionAPI) {
@@ -62,6 +69,14 @@ in
         handler: async (_args, ctx) => {
           const { code, stderr } = await pi.exec("helix-git-diff", [], { cwd: ctx.cwd });
           if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the diff pane.", "error");
+        },
+      });
+
+      pi.registerCommand("glog", {
+        description: "Open the Git log in a Rex split",
+        handler: async (_args, ctx) => {
+          const { code, stderr } = await pi.exec("${rexGitLog}", [], { cwd: ctx.cwd });
+          if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the log pane.", "error");
         },
       });
     }
