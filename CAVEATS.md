@@ -16,7 +16,7 @@
 
 - **Editor extensions are only ever added.** Removing IDs from `modules/home/editors/vscode/extensions.txt` or Zed's `auto_install_extensions` does not uninstall. Do it in the editor instead.
 
-- **Agent skills are synced on switch.** `modules/home/agents/skills.nix` installs local skills, Browser Use, and the enabled Matt Pocock and pstack skills for Pi, Codex, Grok Build, Copilot CLI, and Antigravity. Edit `modules/home/agents/agents.nix` for shared MCPs and approval settings.
+- **Agent skills are synced on switch.** `modules/home/agents/skills.nix` installs local skills, Browser Use, and the enabled Matt Pocock, pstack, and KasimKaizer skills for Pi, Codex, Grok Build, Copilot CLI, and Antigravity. Edit `modules/home/agents/agents.nix` for shared MCPs and approval settings.
 
 - **Pi signs into ChatGPT separately.** In Pi, run `/login openai` and choose **Sign in with ChatGPT**. Pi installs the pinned subagent and web-search extensions on startup. Web search uses SOPS keys and tries Keenable, Exa, then Parallel on retryable errors or unusable results.
 

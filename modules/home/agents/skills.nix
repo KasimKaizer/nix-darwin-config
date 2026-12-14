@@ -73,6 +73,10 @@ let
     # "uizze/uizze-ui"
   ];
 
+  kasimkaizer = [
+    "kasimkaizer/teach-me"
+  ];
+
   browserUse = [ "browser-use/browser-use" ];
 
   skillTarget = dest: {
@@ -117,6 +121,13 @@ in
         filter.maxDepth = 1;
       };
 
+      kasimkaizer = {
+        # github:KasimKaizer/skills — skills live at the repo root, not under skills/
+        path = inputs.kasimkaizer-skills;
+        idPrefix = "kasimkaizer";
+        filter.maxDepth = 1;
+      };
+
       browser-use = {
         # github:browser-use/browser-use
         path = inputs.browser-use;
@@ -129,7 +140,7 @@ in
     skills = {
       enableAll = [ "local" ];
       # Antigravity looks for SKILL.md one directory below its skills root.
-      explicit = lib.genAttrs (mattpocock ++ pstack ++ uizze ++ browserUse) (
+      explicit = lib.genAttrs (mattpocock ++ pstack ++ uizze ++ kasimkaizer ++ browserUse) (
         id:
         let
           inherit (lib.lists) head tail;

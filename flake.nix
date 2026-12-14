@@ -41,6 +41,10 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    kasimkaizer-skills = {
+      url = "github:KasimKaizer/skills";
+      flake = false;
+    };
     pstack = {
       url = "github:backnotprop/pstack";
       flake = false;
