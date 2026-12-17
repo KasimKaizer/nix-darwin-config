@@ -47,15 +47,18 @@ in
     mutableSettings = true;
 
     settings = {
-      defaultProvider = "openai-codex";
-      defaultModel = "gpt-6.2-sol";
+      defaultProvider = "bansos";
+      defaultModel = "deepseek-v4.1-flash-free";
       defaultThinkingLevel = "high";
 
       packages = [
-        "npm:@narumitw/pi-usage@0.70.5"
-        "npm:@tintinweb/pi-subagents@0.26.3"
-        "npm:pi-github-copilot-auto@0.5.0"
-        "npm:pi-web-access@0.48.0"
+        "npm:@narumitw/pi-usage"
+        "npm:@tintinweb/pi-subagents"
+        "npm:pi-bansos"
+        "npm:pi-context-view"
+        "npm:pi-github-copilot-auto"
+        "npm:pi-web-access"
+        "git:github.com/huggingface/oppy"
       ];
     };
   };
