@@ -97,7 +97,7 @@ in
     };
 
     hitoolbox = {
-      AppleFnUsageType = "Do Nothing";
+      AppleFnUsageType = "Show Emoji & Symbols";
     };
 
     loginwindow = {
