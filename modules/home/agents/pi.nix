@@ -58,7 +58,6 @@ in
         "npm:pi-context-view"
         "npm:pi-github-copilot-auto"
         "npm:pi-web-access"
-        "git:github.com/huggingface/oppy"
       ];
     };
   };
