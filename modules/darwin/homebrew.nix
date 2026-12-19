@@ -19,6 +19,7 @@
       "grammarly-desktop"
       "grok-bot"
       "google-chrome"
+      "helium-browser"
       "iina"
       "intellij-idea"
       "itsycal"
