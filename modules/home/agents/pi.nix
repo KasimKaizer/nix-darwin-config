@@ -50,6 +50,7 @@ in
       defaultProvider = "bansos";
       defaultModel = "deepseek-v4.1-flash-free";
       defaultThinkingLevel = "high";
+      hideThinkingBlock = true;
 
       packages = [
         "npm:@narumitw/pi-usage"
@@ -92,6 +93,7 @@ in
       jqOperation = "$dynamic + $static";
       path = "${config.programs.pi-coding-agent.configDir}/subagents.json";
       staticSettings = (pkgs.formats.json { }).generate "pi-subagents-settings.json" {
+        showModel = true;
         workflowToolExposure = "skill";
       };
     }
