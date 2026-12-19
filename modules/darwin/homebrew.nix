@@ -39,9 +39,13 @@
       "homebrew/cask"
       "homebrew/core"
       "homebrew/bundle"
+      "steipete/tap"
     ];
 
-    brews = [ "mas" ];
+    brews = [
+      "mas"
+      "steipete/tap/remindctl"
+    ];
 
     masApps = {
       AmazonKindle = 302584613;
