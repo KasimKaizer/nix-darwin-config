@@ -81,11 +81,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797582141,
-        "narHash": "sha256-qTOxA6XVmxBseKytapDT4J2TiPjzjlv8aLISxJQXmr0=",
+        "lastModified": 1797675858,
+        "narHash": "sha256-93c+D2zTPtagZn1ERgL1z3/4DA+lXy+9XMEtqG7dHo0=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "0975cea68e15454882552bcb73eff7ccecc63525",
+        "rev": "d3f0349c44b84adb31b905d704ae3ed9c22e8d63",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797582138,
-        "narHash": "sha256-BDHyymvVxsYuceiIE4qN7xFxf/XDEgfi7lmAUdcOBT8=",
+        "lastModified": 1797674548,
+        "narHash": "sha256-nIcOV1qfn6Ynl0Dou06QJ4YEYmMJmAu76vI0HtZwUPg=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "f5e1af52f9be82223a0143373a581a28785c9195",
+        "rev": "66682fcfcb119af8f3b24b7c950d8ad4435b16c7",
         "type": "github"
       },
       "original": {
@@ -162,11 +162,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797499423,
-        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
+        "lastModified": 1797670499,
+        "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+        "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         "type": "github"
       },
       "original": {
@@ -228,11 +228,11 @@
     "pstack": {
       "flake": false,
       "locked": {
-        "lastModified": 1797570134,
-        "narHash": "sha256-8QhHJghhWznlUksVMw4fmsvPLtkC9qpw2Lw9CP0aBsE=",
+        "lastModified": 1797659113,
+        "narHash": "sha256-CD1DOPhiCxYUw6qhhjxq5gX05YADoYMPHZ0ZaAKCqBI=",
         "owner": "backnotprop",
         "repo": "pstack",
-        "rev": "1f97edcf43e2d2543275c28e09700e85f2a3a941",
+        "rev": "f115ac97a2e064d75975573d22354b192c0d8551",
         "type": "github"
       },
       "original": {
