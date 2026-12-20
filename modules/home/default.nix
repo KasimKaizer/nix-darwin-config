@@ -43,6 +43,7 @@
       bitwarden-cli
       charm-freeze
       codegraph
+      csvlens
       ffmpeg
       glow
       htop
