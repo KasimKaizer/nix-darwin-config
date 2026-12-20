@@ -39,12 +39,10 @@
       "homebrew/cask"
       "homebrew/core"
       "homebrew/bundle"
-      "steipete/tap"
     ];
 
     brews = [
       "mas"
-      "steipete/tap/remindctl"
     ];
 
     masApps = {
