@@ -68,9 +68,9 @@ in
 
     export default function (pi: ExtensionAPI) {
       pi.registerCommand("diff", {
-        description: "Open the Git diff in Helix in a Rex split",
+        description: "Open the Git diff in tuicr in a Rex split",
         handler: async (_args, ctx) => {
-          const { code, stderr } = await pi.exec("helix-git-diff", [], { cwd: ctx.cwd });
+          const { code, stderr } = await pi.exec("rex-git-diff", [], { cwd: ctx.cwd });
           if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the diff pane.", "error");
         },
       });

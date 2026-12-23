@@ -1,21 +1,5 @@
-{ lib, pkgs, ... }:
-let
-  showDiff = pkgs.writeShellScriptBin "helix-git-diff" ''
-    set -eu
-    if [ "$#" -eq 0 ]; then
-      exec "''${REX_BIN_DIR:+$REX_BIN_DIR/}rex" split -b "''${REX_BLOCK:?Run helix-git-diff inside Rex}" \
-        --split=right -c "$PWD" -- "$0" view
-    fi
-
-    dir=$(mktemp -d)
-    trap 'rm -rf -- "$dir"' EXIT
-    ${lib.getExe pkgs.git} --no-pager diff --no-color HEAD > "$dir/changes.diff"
-    ${lib.getExe pkgs.helix} "$dir/changes.diff"
-  '';
-in
+{ pkgs, ... }:
 {
-  home.packages = lib.lists.singleton showDiff;
-
   programs.helix = {
     enable = true;
     package = pkgs.helix;
@@ -101,7 +85,7 @@ in
             l.f = ":format";
             l.r = ":lsp-restart";
             l.g = ":sh gh browse";
-            l.d = ":sh ${lib.getExe showDiff}";
+            l.d = ":sh rex-git-diff";
             l.y = [
               ":new"
               ":insert-output lazygit"
