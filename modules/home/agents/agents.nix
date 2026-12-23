@@ -81,22 +81,29 @@ in
 
   home.packages = lib.lists.singleton pkgs.uv;
 
-  home.file = {
-    ".copilot/settings.json".source = jsonFormat.generate "copilot-settings.json" {
-      defaultMode = "autopilot";
-      defaultPermissionMode = "assisted";
-      disabledMcpServers = [
-        "github-mcp-server"
-        "githubiq"
-        "workiq"
-        "github-copilot-browser"
-      ];
-    };
-
-    ".gemini/antigravity-cli/settings.json".source = jsonFormat.generate "antigravity-settings.json" {
-      agentMode = "auto";
-    };
+  home.file.".copilot/settings.json".source = jsonFormat.generate "copilot-settings.json" {
+    defaultMode = "autopilot";
+    defaultPermissionMode = "assisted";
+    disabledMcpServers = [
+      "github-mcp-server"
+      "githubiq"
+      "workiq"
+      "github-copilot-browser"
+    ];
   };
+
+  home.activation.antigravitySettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+    lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs;
+      format = "json";
+      empty = "{}";
+      jqOperation = "$dynamic + $static";
+      path = "${homeDirectory}/.gemini/antigravity-cli/settings.json";
+      staticSettings = jsonFormat.generate "antigravity-settings.json" {
+        agentMode = "auto";
+      };
+    }
+  );
 
   sops.secrets.zed_context7_api_key = { };
 
