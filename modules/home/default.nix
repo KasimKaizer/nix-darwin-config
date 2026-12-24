@@ -13,6 +13,7 @@
     ./shell/starship.nix
     ./terminal/rex.nix
     ./editors/helix.nix
+    ./editors/blood.nix
     ./editors/vscode.nix
     ./editors/zed.nix
     ./tools/cli.nix

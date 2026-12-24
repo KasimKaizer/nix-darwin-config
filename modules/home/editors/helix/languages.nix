@@ -30,6 +30,11 @@ in
         args = [ "lsp" ];
       };
 
+      blood-lsp = {
+        command = "blood";
+        args = [ "lsp" ];
+      };
+
       tsgo = {
         command = "tsgo";
         args = [
@@ -51,6 +56,15 @@ in
         auto-format = true;
         formatter.command = "nixfmt";
         language-servers = [ "nixd" ];
+      }
+      {
+        name = "blood";
+        scope = "source.blood";
+        file-types = [ "blood" ];
+        comment-token = "//";
+        language-servers = [ "blood-lsp" ];
+        indent.tab-width = 4;
+        indent.unit = "    ";
       }
       {
         name = "bash";

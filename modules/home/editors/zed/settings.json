@@ -303,6 +303,13 @@
   // Language servers
   // ============================================================================
   "lsp": {
+    // Blood — installed by Nix (modules/home/editors/blood.nix).
+    "blood": {
+      "binary": {
+        "path": "@BLOOD@",
+        "arguments": ["lsp"],
+      },
+    },
     // Terraform — the extension discovers the Nix-provided terraform-ls on PATH.
     "terraform-ls": {
       "initialization_options": {
@@ -371,6 +378,9 @@
   // Per-language overrides
   // ============================================================================
   "languages": {
+    "Blood": {
+      "language_servers": ["blood"],
+    },
     "Go": {
       "tab_size": 4,
       "hard_tabs": true,

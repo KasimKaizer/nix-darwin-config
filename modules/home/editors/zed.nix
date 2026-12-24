@@ -25,12 +25,14 @@ let
     lib.replaceStrings
       [
         "@ZED_DIR@"
+        "@BLOOD@"
         "@CODEX@"
         "@PYTHON@"
         "@UV@"
       ]
       [
         zedDir
+        "${config.home.profileDirectory}/bin/blood"
         (lib.getExe pkgs.codex)
         "${pkgs.python3}/bin/python3"
         (lib.getExe pkgs.uv)
