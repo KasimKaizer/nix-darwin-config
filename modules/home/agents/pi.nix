@@ -56,6 +56,7 @@ in
         "npm:@narumitw/pi-usage"
         "npm:@tintinweb/pi-subagents"
         "npm:pi-bansos"
+        "npm:pi-background"
         "npm:pi-context-view"
         "npm:pi-github-copilot-auto"
         "npm:pi-web-access"
