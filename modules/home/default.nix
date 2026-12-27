@@ -56,7 +56,6 @@
       powershell
       rar
       ripgrep
-      sherlock
       wget
     ];
 
