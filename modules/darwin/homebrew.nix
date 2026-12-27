@@ -11,6 +11,7 @@
     };
     casks = [
       "android-platform-tools"
+      "anomaly-hex"
       "calibre"
       "chatgpt"
       "copilot-cli"
@@ -28,7 +29,6 @@
       "lulu"
       "mullvad-browser"
       # "ollama-app"
-      "spokenly"
       "spotify"
       "utm"
       "visual-studio-code"
@@ -42,6 +42,7 @@
     ];
 
     brews = [
+      "llama.cpp"
       "mas"
     ];
 
