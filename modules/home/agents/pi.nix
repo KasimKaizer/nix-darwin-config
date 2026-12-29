@@ -32,12 +32,6 @@ let
     load-on-startup = false
   '';
 
-  rexGitLog = pkgs.writeShellScript "rex-git-log" ''
-    set -eu
-    exec "''${REX_BIN_DIR:+$REX_BIN_DIR/}rex" split -b "''${REX_BLOCK:?Run rex-git-log inside Rex}" \
-      --split=right --keep-open --label "Git Log" -c "$PWD" -- \
-      ${lib.getExe pkgs.git} --no-pager log --graph --decorate --oneline --all
-  '';
 in
 {
   programs.pi-coding-agent = {
@@ -82,6 +76,7 @@ in
         "npm:@tintinweb/pi-subagents"
         "npm:pi-bansos"
         "npm:pi-background"
+        "npm:pi-task-label"
         "npm:pi-context-view"
         "npm:pi-github-copilot-auto"
         "npm:pi-web-access"
@@ -96,28 +91,6 @@ in
   home.shellAliases.llama-local = "llama serve --models-preset ${config.programs.pi-coding-agent.configDir}/llama-models.ini";
 
   home.file."${config.programs.pi-coding-agent.configDir}/llama-models.ini".source = llamaModels;
-
-  home.file."${config.programs.pi-coding-agent.configDir}/extensions/rex.ts".text = /* typescript */ ''
-    import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-
-    export default function (pi: ExtensionAPI) {
-      pi.registerCommand("diff", {
-        description: "Open the Git diff in tuicr in a Rex split",
-        handler: async (_args, ctx) => {
-          const { code, stderr } = await pi.exec("rex-git-diff", [], { cwd: ctx.cwd });
-          if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the diff pane.", "error");
-        },
-      });
-
-      pi.registerCommand("glog", {
-        description: "Open the Git log in a Rex split",
-        handler: async (_args, ctx) => {
-          const { code, stderr } = await pi.exec("${rexGitLog}", [], { cwd: ctx.cwd });
-          if (code !== 0) ctx.ui.notify(stderr.trim() || "Could not open the log pane.", "error");
-        },
-      });
-    }
-  '';
 
   home.activation.piSubagentsSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
     lib.hm.generators.mkImpureConfigMerger {
